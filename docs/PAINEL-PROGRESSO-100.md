@@ -240,3 +240,32 @@ Confirmar o deployment final associado ao último commit, rever warnings/errors,
 - Commit: `4000d20c4fe410ea63bb91dfbc291ce7447add6f`.
 - Registado no mapa AT no commit `efe4161`.
 - Build/deployment deste commit ainda por confirmar; pontuação global inalterada em **47%**.
+
+
+## 11. Redefinição do foco do produto — 27/12/2026
+
+**Decisão do responsável do produto:** a prioridade actual e exclusiva do desenvolvimento é o processo de emissão de facturas. A futura aplicação mobile só poderá iniciar depois do fecho/validação da produção e da licença/autorização aplicável da AT.
+
+### Âmbito activo
+- Preparação, validação, criação, edição e recuperação de rascunhos.
+- Motor fiscal e validação de emitente/adquirente/linhas.
+- Autorização AT, séries, numeração e emissão transaccional.
+- Snapshot imutável, PDF, impressão, arquivo e reprodução.
+- Rectificações/anulações legalmente permitidas.
+- Testes de segurança, isolamento multiempresa, idempotência e E2E.
+- Dossier técnico e evidências indispensáveis à aprovação AT.
+
+### Fora da prioridade actual
+Não iniciar módulos autónomos de gestão, CRM, análise, contabilidade geral, inventário ou funcionalidades administrativas sem dependência directa da emissão. Não apagar funcionalidades/dados existentes sem avaliação de impacto.
+
+### Preparação mobile sem iniciar mobile
+O backend será a única fonte das regras fiscais, cálculos, autorização, numeração e estados. A web e a futura aplicação mobile consumirão os mesmos contratos de API versionados, com tenant explícito e validado, idempotência, erros estáveis e operações recuperáveis em redes intermitentes. Não implementar agora aplicação nativa, sincronização offline de documentos emitidos ou emissão offline.
+
+### Plano operacional
+Ver `docs/PLANO-FECHO-EMISSAO-FACTURAS-MOBILE-READY.md`, que define E1 a E6, critérios de aceitação, arquitectura preparada para mobile, bloqueadores conhecidos e ordem de execução.
+
+### Estado e métrica
+- A definição de foco foi gravada na `main` no commit `187fb9ba551c30a9e80017a13ba072bd3cc04b5a`.
+- O deployment de produção anterior, commit `a1cd6bb`, foi observado em estado `READY`; o novo commit documental ainda não foi confirmado num deployment.
+- A métrica global permanece **47%**. Não houve alteração de maturidade funcional nesta decisão.
+- Os pesos originais do painel permanecem inalterados; a alteração é de prioridade e âmbito de execução, não de ponderação sem autorização explícita.

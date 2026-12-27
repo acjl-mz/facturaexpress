@@ -257,3 +257,27 @@ Solicitar à AT esclarecimento escrito sobre:
 **Bloqueio de execução:** a ligação ao Supabase falhou nesta sessão com mensagem de indisponibilidade da base de dados. Por isso, não foram criadas tabelas nem alterado o schema. A implementação deve retomar com verificação de conectividade e auditoria do schema antes de aplicar migrations.
 
 **Regra:** começar com adapter genérico e eventos de sandbox; não ligar produção a gateways reais, nem activar emissão/retensão automática antes da confirmação formal da AT e dos contratos de cada plataforma.
+
+
+## 15. Actualização da pesquisa legal — 27/12/2026
+
+A pesquisa de fontes publicada em Novembro/Dezembro de 2026 confirmou elementos mais precisos que devem orientar a configuração temporal do motor:
+
+- Decreto n.º 70/2026 (IRPC), publicado em 09/11/2026: entrada em vigor 60 dias após publicação, indicada como **08/01/2027**.
+- Decreto n.º 72/2026 (IVA), publicado em 11/11/2026: entrada em vigor 60 dias após publicação, indicada como **10/01/2027**.
+- Decreto n.º 73/2026 (IRPS), publicado em 12/11/2026: entrada em vigor 60 dias após publicação, indicada como **11/01/2027**.
+- Comunicado AT n.º 11/2026, de 04/12/2026: abrange entidades que, por função, processem, facilitem, liquidem, compensem, intermedeiem ou efectuem pagamentos de operações tributáveis relativas a bens/serviços digitais.
+- As fontes profissionais consultadas descrevem IVA a 16% e retenção de IRPS **ou** IRPC a 10%, consoante o estatuto e a natureza do rendimento; não somar IRPS e IRPC sobre o mesmo beneficiário como se fossem dois impostos cumulativos.
+- O alerta KPMG identifica expressamente dúvidas de sobreposição entre retenção por intermediários e autoliquidação B2B, bem como duplicação quando existem vários intermediários. Estes casos têm de ser encaminhados para revisão fiscal, não resolvidos por uma regra automática inventada.
+- A EY descreve ainda a obrigação de comunicação de facturas à AT através de ficheiro padronizado, cujos requisitos técnicos dependem de regulamentação complementar. Não foi obtido nesta pesquisa o schema oficial.
+
+Fontes consultadas:
+1. KPMG TaxNewsFlash, 18/12/2026 — https://kpmg.com/us/en/taxnewsflash/news/2026/12/mozambique-digital-goods-services-vat-income-tax-withholding.html
+2. EY Moçambique, 18/11/2026 — https://www.ey.com/pt_mz/technical/tax-alerts/alteracoes-ao-regulamento-do-codigo-do-iva
+3. EY Moçambique, 18/11/2026 — https://www.ey.com/pt_mz/technical/tax-alerts/alteracoes-ao-irps
+4. PwC, 24/11/2026 — https://www.pwc.pt/pt/pwcinforfisco/flash/mocambique/mocambique-alteracao-republicacao-regulamento-codigo-irps.html
+5. PwC, 24/11/2026 — https://www.pwc.pt/pt/pwcinforfisco/flash/mocambique/mocambique-alteracao-republicacao-regulamento-codigo-irpc.html
+6. FMA Advogados, 04/12/2026 — https://fma-advogados.com/retencao-imposto-pagamentos-digitais-mocambique/
+7. Comunicado AT n.º 11/2026 noticiado pelo Club of Mozambique, 04/12/2026 — https://clubofmozambique.com/news/mozambique-tax-authority-sets-withholding-rules-for-digital-goods-and-services/
+
+**Regra de implementação reforçada:** as datas de vigência devem ser configuradas por imposto, com base no diploma e publicação correspondentes. Não usar uma única data comum para IVA, IRPS e IRPC. A taxa legal é parametrizada por tipo de imposto, estatuto do beneficiário, natureza da operação e período. Se a entidade e a operação não forem inequivocamente abrangidas, encaminhar para revisão fiscal.

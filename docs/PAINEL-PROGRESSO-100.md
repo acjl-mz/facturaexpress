@@ -269,3 +269,13 @@ Ver `docs/PLANO-FECHO-EMISSAO-FACTURAS-MOBILE-READY.md`, que define E1 a E6, cri
 - O deployment de produção anterior, commit `a1cd6bb`, foi observado em estado `READY`; o novo commit documental ainda não foi confirmado num deployment.
 - A métrica global permanece **47%**. Não houve alteração de maturidade funcional nesta decisão.
 - Os pesos originais do painel permanecem inalterados; a alteração é de prioridade e âmbito de execução, não de ponderação sem autorização explícita.
+
+
+## 12. Integração de plataformas de cobrança online — 27/12/2026
+
+- Criado `docs/INTEGRACAO-PLATAFORMAS-COBRANCAS-ONLINE-AT.md`, commit `64556e9`, com arquitectura de integração, contratos API v1, modelo lógico Supabase, segurança HMAC, idempotência, inbox/outbox, reconciliação de pagamentos, classificação fiscal e fases de implementação.
+- Actualização de enquadramento legal e fontes no commit `4a27845`: Decretos n.º 70/2026 (IRPC), 72/2026 (IVA), 73/2026 (IRPS) e Comunicado AT n.º 11/2026. Vigências identificadas nas fontes: IRPC 08/01/2027, IVA 10/01/2027 e IRPS 11/01/2027. Regras de retenção digital exigem classificação por natureza da operação e papel da entidade; há dúvidas oficiais/interpretativas sobre múltiplos intermediários e sobreposição com autoliquidação B2B.
+- O Decreto n.º 72/2026 prevê reporte de facturas em ficheiro padronizado, mas o schema/canal técnico complementar não foi obtido. Não implementar exportação própria como se fosse formato AT.
+- A tentativa de consulta Supabase nesta sessão falhou com erro de indisponibilidade da base de dados. Nenhuma tabela, policy, endpoint, credencial ou conector foi criado; não houve alteração de schema.
+- Próximo gate: revalidar disponibilidade Supabase e schema; então criar migrations/RLS de conexões, inbox de eventos, encomendas externas, pagamentos, retenções e outbox; implementar API genérica de webhook em sandbox; ligar ao motor central de rascunhos; manter emissão automática e cálculo de retenção desactivados até validação jurídica/AT.
+- Progresso global mantém-se em **47%**. Documentação e arquitectura definidas não equivalem a implementação funcional nem a integração de produção.

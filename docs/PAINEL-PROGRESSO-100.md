@@ -279,3 +279,20 @@ Ver `docs/PLANO-FECHO-EMISSAO-FACTURAS-MOBILE-READY.md`, que define E1 a E6, cri
 - A tentativa de consulta Supabase nesta sessão falhou com erro de indisponibilidade da base de dados. Nenhuma tabela, policy, endpoint, credencial ou conector foi criado; não houve alteração de schema.
 - Próximo gate: revalidar disponibilidade Supabase e schema; então criar migrations/RLS de conexões, inbox de eventos, encomendas externas, pagamentos, retenções e outbox; implementar API genérica de webhook em sandbox; ligar ao motor central de rascunhos; manter emissão automática e cálculo de retenção desactivados até validação jurídica/AT.
 - Progresso global mantém-se em **47%**. Documentação e arquitectura definidas não equivalem a implementação funcional nem a integração de produção.
+
+
+## 13. Alinhamento com a estrutura final M1–M7 — 30/12/2026
+
+Foi criado o roadmap `docs/ROADMAP-E2E-MILESTONES.md` para organizar a execução por milestones E2E. Esta reorganização é operacional e **não altera os pesos nem a baseline oficial** deste painel.
+
+- **M1 — Fundação, identidade, tenant e segurança:** contribui sobretudo para Segurança/qualidade e Empresas/cadastros.
+- **M2 — Preparação, validação e emissão transaccional:** contribui para Núcleo de facturação, ciclo documental e fiscalidade.
+- **M3 — Motor fiscal e conformidade AT:** contribui para Fiscalidade e Compatibilidade/AT.
+- **M4 — Ciclo documental, PDF, impressão e arquivo:** contribui para Ciclo documental e Impressão/PDF/templates.
+- **M5 — Pagamentos, recebimentos e integrações online:** contribui para Pagamentos/conta corrente e para os requisitos de segurança, fiscalidade e documentos que lhe são transversais.
+- **M6 — Testes integrados, release e operação:** contribui para Segurança/qualidade e Publicação/operação web.
+- **M7 — Preparação API/mobile:** contribui para arquitectura e contratos; a aplicação mobile permanece adiada e a operação local/offline continua sem implementação comprovada.
+
+Os milestones não são uma segunda ponderação. Uma área do painel pode depender de mais de um milestone e a sua maturidade só sobe quando os critérios correspondentes estiverem testados. Não somar percentagens dos milestones ao total do painel.
+
+**Estado desta actualização:** documentação de governação verificada na branch `governance/e2e-milestones-and-directives`. Não foram alterados código funcional, schema Supabase, migrations, testes, configuração Vercel ou deployment. A baseline global permanece **47%**, sem reavaliação técnica nesta intervenção.

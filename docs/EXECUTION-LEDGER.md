@@ -19,9 +19,9 @@ Este ledger é a fonte única do estado de execução. Um item só passa a `comp
 | ID | Milestone | Trabalho / critério | Estado | Dependências | Evidência disponível | Próxima acção |
 |---|---|---|---|---|---|---|
 | GOV-001 | Governação | Directiva mestra | completed | — | `docs/FACTURAEXPRESS_MASTER_DIRECTIVE.md`, SHA `8406abd7e0aa090a572565ee7935e3dfa799413f` | Rever em cada bulk |
-| GOV-002 | Governação | Instruções AGENTS | in_progress | GOV-001 | Criado nesta branch; validar conteúdo após commit | Reabrir e verificar |
-| GOV-003 | Governação | Roadmap E2E M1–M7 | in_progress | GOV-001 | Criado nesta branch; validar conteúdo após commit | Reabrir e verificar |
-| GOV-004 | Governação | Ledger único | in_progress | GOV-001 | Este ficheiro; validar conteúdo após commit | Reabrir e verificar |
+| GOV-002 | Governação | Instruções AGENTS | completed | GOV-001 | Verificado em GitHub; blob SHA `31b2e804b69fc1149f8dbef68039ff8f7d59b410` | Manter actualizado |
+| GOV-003 | Governação | Roadmap E2E M1–M7 | completed | GOV-001 | Verificado em GitHub; blob SHA `7fc65343557f61d85048215227feb9e8a1b37cad` | Usar como estrutura funcional |
+| GOV-004 | Governação | Ledger único | completed | GOV-001 | Verificado em GitHub; blob SHA `17b46ced9771f4f188ce9f3959f67d95264ceba1` | Actualizar em cada bulk |
 | M1-001 | M1 | Auditoria actual de tenant activo em sessão, API e RPC | not_started | — | Evidência histórica: `docs/PLANO-FECHO-EMISSAO-FACTURAS-MOBILE-READY.md` identifica selecção implícita da primeira membership; estado actual não revalidado | Auditar código e funções Supabase |
 | M1-002 | M1 | Auditoria integral de RLS, SECURITY DEFINER e grants | not_started | M1-001 | Painel histórico regista 30 tabelas/83 policies/5 funções SECURITY DEFINER em 23/11; não é evidência actual | Inventariar schema e testar isolamento |
 | M2-001 | M2 | E2E de rascunho, edição e recuperação | not_started | M1 | APIs POST/PATCH documentadas historicamente; runtime autenticado não demonstrado | Inspeccionar código e executar testes isolados |
@@ -49,7 +49,7 @@ Este ledger é a fonte única do estado de execução. Um item só passa a `comp
 
 | Data | Alteração | Commit | Resultado |
 |---|---|---|---|
-| 30/12/2026 | Estrutura inicial de governação, roadmap e ledger na branch de trabalho | A preencher após verificação GitHub | Documentação; sem alteração funcional |
+| 30/12/2026 | Estrutura final de governação, roadmap M1–M7 e ledger verificados | Commits `772fbd9`, `8301dcc`, `503ce22` (blobs finais verificados) | Documentação; sem alteração funcional, migration ou deploy |
 
 ## Regra de actualização
 Actualizar este ledger no mesmo bulk em que se executa trabalho. Guardar IDs estáveis; não apagar histórico. Ligar cada item a commit, migration, workflow/run, deployment ou evidência externa. Não mudar para `completed` por mera existência de código ou build.

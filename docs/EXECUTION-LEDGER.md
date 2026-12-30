@@ -49,7 +49,7 @@ Este ledger é a fonte única do estado de execução. Um item só passa a `comp
 
 | Data | Alteração | Commit | Resultado |
 |---|---|---|---|
-| 30/12/2026 | Estrutura final de governação, roadmap M1–M7 e ledger verificados | Commits `772fbd9`, `8301dcc`, `503ce22` (blobs finais verificados) | Documentação; sem alteração funcional, migration ou deploy |
+| 30/12/2026 | Estrutura final de governação, roadmap M1–M7, ledger e alinhamento do painel | Commits `772fbd9`, `8301dcc`, `503ce22`, `e17beb1`, `c7194fc` | Documentação verificada na branch; sem alteração funcional, migration ou deploy |
 
 ## Regra de actualização
 Actualizar este ledger no mesmo bulk em que se executa trabalho. Guardar IDs estáveis; não apagar histórico. Ligar cada item a commit, migration, workflow/run, deployment ou evidência externa. Não mudar para `completed` por mera existência de código ou build.

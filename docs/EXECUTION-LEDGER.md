@@ -53,3 +53,19 @@ Este ledger é a fonte única do estado de execução. Um item só passa a `comp
 
 ## Regra de actualização
 Actualizar este ledger no mesmo bulk em que se executa trabalho. Guardar IDs estáveis; não apagar histórico. Ligar cada item a commit, migration, workflow/run, deployment ou evidência externa. Não mudar para `completed` por mera existência de código ou build.
+
+## Actualização de âmbito — MVP com Website e WhatsApp (02/01/2027)
+
+Decisão do responsável do produto: website/lojas online e WhatsApp Business integram obrigatoriamente a Fase 1 (MVP). A Fase 2 fica condicionada ao fecho do MVP e à aprovação/autorização AT aplicável.
+
+| ID | Milestone | Trabalho / critério | Estado | Dependências | Evidência disponível | Próxima acção |
+|---|---|---|---|---|---|---|
+| M5-003 | M5 | Integração MVP de websites/lojas: API versionada, credencial por tenant, validação, mapeamento, rascunho, estado e retorno PDF/link | not_started | M1, M2, M4 | Requisito aprovado e arquitectura descrita no roadmap; implementação não verificada | Auditar rotas, schema e contratos; implementar em sandbox após auditoria |
+| M5-004 | M5 | Integração MVP WhatsApp Business oficial: recepção de pedidos, recolha de dados, rascunho, revisão e envio de documento | not_started | M1, M2, M4, M5-003 | Requisito aprovado; integração funcional não demonstrada | Confirmar fornecedor/API oficial e requisitos de conta/webhooks; desenhar adapter seguro |
+| M6-002 | M6 | E2E de website e WhatsApp, incluindo isolamento, duplicação, revisão, emissão autorizada e entrega segura de PDF | not_started | M5-003, M5-004, M2, M3, M4 | Sem evidência de execução | Acrescentar suite de integração e fixtures sintéticas |
+
+**Fase 2 (deferred):** marketplaces multi-vendedor; conectores avançados de e-commerce; gateways/bancos/carteiras com liquidação automática; reconciliação avançada; automação de refunds/chargebacks/retenções digitais; expansão AT/SAF-T conforme especificações; aplicação mobile. A integração básica com website e WhatsApp não pode ser marcada como deferred.
+
+**Limites de segurança e conformidade:** os canais externos criam pedidos/rascunhos no motor central; não executam cálculo fiscal ou numeração. Emissão automática fica desligada até validação legal/AT e autorização expressa. Não usar automação não oficial de WhatsApp Web.
+
+Esta actualização altera o âmbito e a prioridade, não o estado de implementação nem as percentagens. Baseline global oficial permanece 47% até avaliação técnica baseada em evidências.

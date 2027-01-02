@@ -239,3 +239,49 @@ M1 → M2 → M3/M4 em integração → M5 → M6 → M7 (preparação contratua
 - `docs/PLANO-FECHO-EMISSAO-FACTURAS-MOBILE-READY.md` — fecho de emissão e preparação mobile.
 - `docs/INTEGRACAO-PLATAFORMAS-COBRANCAS-ONLINE-AT.md` — integração de plataformas e cobrança.
 - `docs/LEGAL-COMPLIANCE-MZ.md` — matriz legal, sujeita a validação das fontes e vigências.
+
+## 9. Plano de entrega por fases — MVP e Fase 2 (actualização 02/01/2027)
+
+### Fase 1 — MVP obrigatório
+O MVP é uma aplicação web de facturação multiempresa para Moçambique, centrada em preparar, validar, emitir quando legalmente autorizado, imprimir, arquivar e acompanhar facturas e recebimentos. Inclui obrigatoriamente canais de integração com websites/lojas online e WhatsApp Business.
+
+**M1 — Fundação e segurança:** organização/emitente, utilizadores, memberships, tenant activo explícito, perfis IVA ou ISPC mutuamente exclusivos, séries, RLS, RPCs privilegiadas e auditoria.
+
+**M2 — Núcleo de facturação e emissão:** clientes e artigos/serviços mínimos, rascunhos, edição/recuperação, linhas e cálculos no servidor, validações, séries, numeração transaccional, autorização aplicável e emissão imutável.
+
+**M3 — Fiscalidade e AT:** regras IVA/ISPC versionadas, classificações, retenções quando legalmente aplicáveis, menções e validações documentais, dossier técnico e preparação da aprovação. Comunicação/SAF-T só segundo especificação oficial confirmada.
+
+**M4 — Documentos e impressão:** snapshots, templates por organização, PDF, impressão, arquivo privado, hash, reimpressão e comprovativos associados.
+
+**M5 — Recebimentos e integrações MVP:** registo de pagamentos ligados a facturas; canais numerário, cheque, banco/transferência e carteiras móveis declaradas; pagamentos parciais e saldo. Inclui dois conectores/canais obrigatórios:
+- Website/loja: API versionada para receber encomendas/vendas/pedidos, resolver tenant por credencial, validar e mapear dados, criar rascunho, consultar estado e devolver PDF/link seguro após emissão.
+- WhatsApp Business: API oficial, recepção de pedidos, recolha guiada de dados, identificação do tenant, criação de rascunho, revisão humana, consulta e envio de PDF/link após emissão.
+- Segurança transversal: scopes mínimos, assinatura/HMAC quando aplicável, timestamp, anti-replay, idempotência, inbox/outbox, retries, limites de payload, redacção de dados sensíveis e auditoria.
+- Ambos os canais usam o mesmo motor de facturação e fiscalidade; nenhum conector calcula impostos, cria numeração ou altera documentos emitidos.
+- Emissão automática a partir de canais externos ou eventos de pagamento fica desligada até validação legal/AT e autorização expressa.
+
+**M6 — Testes, dossier e fecho do MVP:** E2E web e por ambos os canais externos; testes multi-tenant, papéis, idempotência, falhas/retries, emissão autorizada, PDF, arquivo, pagamentos, segurança, build, runtime, observabilidade e dossier AT. Fecho técnico e aprovação AT são gates separados.
+
+**M7 — Preparação arquitectural:** contratos API versionados e OpenAPI reutilizáveis. Não desenvolver aplicação mobile nesta fase.
+
+### Critérios específicos de aceitação das integrações no MVP
+- Um website autorizado consegue submeter uma venda/pedido sem escolher livremente o tenant no payload.
+- Um evento repetido não cria encomenda, rascunho, pagamento ou factura duplicada.
+- Dados incompletos ou fiscalmente ambíguos geram estado de revisão, com erro recuperável.
+- Um pedido WhatsApp fica associado à empresa correcta e conserva referência/conversa sem expor dados entre empresas.
+- A factura é sempre preparada e emitida pelo motor central; o canal externo recebe apenas estado e documento a que tem direito.
+- PDF/link enviado pelo WhatsApp ou devolvido ao website usa acesso privado e temporário.
+- A emissão não ocorre automaticamente por simples recepção de encomenda, mensagem ou pagamento.
+
+### Fase 2 — apenas após fecho do MVP e aprovação/autorização AT aplicável
+- Expansão para marketplaces, múltiplos vendedores e regras de merchant of record.
+- Conectores específicos adicionais para plataformas de e-commerce.
+- Integrações avançadas com gateways, carteiras móveis e bancos, confirmação automática de liquidação e reconciliação.
+- Automação avançada de reembolsos, chargebacks, retenções e operações digitais.
+- Comunicação AT e SAF-T adicionais, quando os formatos/canais oficiais estiverem confirmados.
+- Aplicação mobile, apenas após produção validada e decisão expressa.
+
+### Fora de âmbito
+CRM, ERP, contabilidade geral, inventário, compras/fornecedores, tesouraria autónoma, reconciliação bancária autónoma, BI e gestão administrativa geral permanecem fora do produto. Só se mantêm dados e operações estritamente necessários à facturação.
+
+Esta secção actualiza e prevalece sobre a colocação genérica de integrações online em M5 quando tal possa sugerir que website ou WhatsApp são adiados para a Fase 2.

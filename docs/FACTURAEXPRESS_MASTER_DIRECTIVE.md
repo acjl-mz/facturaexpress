@@ -45,3 +45,36 @@ Apresentar global e cada milestone. Pesos do painel fixos, só mudam por decisã
 
 ## Mobile
 Não iniciar app mobile. Preparar contratos API versionados e domínio backend comum. App só começa após decisão expressa, produção validada e licença/autorização AT confirmada. Sem emissão offline/numeração local.
+
+## Âmbito vinculativo do MVP — actualização de 02/01/2027
+
+O MVP inclui obrigatoriamente integrações funcionais com websites/lojas online e WhatsApp Business. Estes canais não ficam adiados para a Fase 2.
+
+### Website / loja online no MVP
+- API versionada e credenciais por empresa para receber encomendas/vendas e pedidos de facturação.
+- Validação do tenant pela credencial, validação de payload, assinatura quando aplicável, timestamp, anti-replay e idempotência.
+- Mapeamento de cliente, artigos/serviços, linhas, quantidades, preços, descontos e dados fiscais.
+- Criação de rascunho no motor central, consulta do estado e retorno seguro do resultado.
+- Disponibilização de PDF/link seguro após emissão autorizada.
+
+### WhatsApp Business no MVP
+- Integração através da plataforma/API oficial WhatsApp Business; não usar automação não oficial baseada em WhatsApp Web.
+- Recepção de pedidos de facturação e recolha guiada dos dados necessários.
+- Identificação inequívoca da empresa/canal e encaminhamento para o respectivo tenant.
+- Criação de rascunho no mesmo motor central, revisão/confirmacão humana antes da emissão e consulta do estado.
+- Envio de PDF ou ligação segura após emissão autorizada, respeitando consentimento, templates e políticas do fornecedor.
+
+### Limites do MVP nas integrações
+- Website e WhatsApp alimentam o núcleo central; não implementam motores fiscais, séries ou numeração próprios.
+- Emissão automática desencadeada por encomenda, mensagem ou evento de pagamento permanece desactivada até validação legal, autorização AT aplicável e aprovação expressa.
+- Dados incompletos, identidade do vendedor ambígua ou classificação fiscal incerta ficam em revisão; não inventar dados.
+- Marketplace multi-vendedor, conectores específicos de múltiplas plataformas, gateways/bancos com liquidação automática, reconciliação avançada, refunds/chargebacks automatizados e automação fiscal digital avançada ficam na Fase 2.
+
+## Fase 2 — pós-fecho e aprovação AT
+- Expansão de conectores de marketplaces e plataformas de e-commerce.
+- Integrações avançadas com gateways, carteiras móveis e bancos; confirmação de liquidação e reconciliação automatizada.
+- Automação avançada de reembolsos, chargebacks, retenções e operações digitais, segundo enquadramento confirmado.
+- Comunicação AT/SAF-T adicional quando os esquemas e canais oficiais estiverem disponíveis.
+- Aplicação mobile, apenas após produção validada, aprovação/autorização AT e decisão expressa.
+
+Esta definição de MVP prevalece sobre descrições anteriores mais amplas que coloquem website ou WhatsApp exclusivamente na Fase 2.
